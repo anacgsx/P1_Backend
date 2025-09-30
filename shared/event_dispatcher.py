@@ -1,4 +1,3 @@
-# shared/event_dispatcher.py
 from typing import Callable, Dict, List, Type
 from shared.domain_event import DomainEvent
 
@@ -14,5 +13,4 @@ class EventDispatcher:
         for handler in handlers:
             handler(event)
 
-# Instância global
 dispatcher = EventDispatcher()

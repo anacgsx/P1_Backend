@@ -1,4 +1,3 @@
-# shared/domain_event.py
 import uuid
 from datetime import datetime
 from dataclasses import dataclass, field

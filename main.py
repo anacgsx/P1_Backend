@@ -1,4 +1,3 @@
-# main.py
 from domain.category import Category
 from shared.event_dispatcher import dispatcher
 import application.event_handlers
@@ -7,7 +6,7 @@ import json
 categories = []
 
 def show_menu():
-    print("\n=== MENU DE CATEGORIAS ===")
+    print("\n MENU DE CATEGORIAS")
     print("1 - Criar categoria")
     print("2 - Listar categorias")
     print("3 - Atualizar categoria")
@@ -41,7 +40,6 @@ def dispatch_events(cat):
     else:
         print("Nenhum evento disparado.")
 
-# Loop principal
 while True:
     choice = show_menu()
     if choice == "1":
@@ -76,7 +74,6 @@ while True:
             data = cat.to_dict()
             print("Serialização da categoria:")
             print(json.dumps(data, indent=4))
-            # Perguntar se quer reconstruir
             rebuild = input("Deseja reconstruir a categoria a partir desse JSON? (s/n): ")
             if rebuild.lower() == "s":
                 new_cat = Category.from_dict(data)

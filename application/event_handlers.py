@@ -1,4 +1,3 @@
-# application/event_handlers.py
 from domain.category_events import CategoryCreated, CategoryUpdated, CategoryActivated, CategoryDeactivated
 from shared.event_dispatcher import dispatcher
 
@@ -14,7 +13,6 @@ def send_notification_on_deactivation(event: CategoryDeactivated) -> None:
 def update_search_index_on_activation(event: CategoryActivated) -> None:
     print(f"[SEARCH_INDEX] Categoria ID {event.category_id} ativada. Atualizar índice de busca.")
 
-# Registrar handlers
 dispatcher.register_handler(CategoryCreated, log_category_creation)
 dispatcher.register_handler(CategoryUpdated, log_category_update)
 dispatcher.register_handler(CategoryDeactivated, send_notification_on_deactivation)

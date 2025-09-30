@@ -1,4 +1,3 @@
-# domain/category_events.py
 from dataclasses import dataclass
 from shared.domain_event import DomainEvent
 

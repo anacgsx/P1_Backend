@@ -1,4 +1,3 @@
-# domain/category.py
 import uuid
 from dataclasses import dataclass, field
 from typing import Optional, List, Type
@@ -76,7 +75,6 @@ class Category:
         self._domain_events.clear()
         return events
 
-    # === SERIALIZAÇÃO ===
     def to_dict(self) -> dict:
         return {
             "class_name": self.__class__.__name__,
