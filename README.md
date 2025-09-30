@@ -1,3 +1,4 @@
+```markdown
 # Prova P1 - Eventos de Domínio com Python e DDD
 
 Este projeto implementa a entidade de domínio **Category** com **serialização** e **eventos de domínio**, seguindo conceitos de **Domain-Driven Design (DDD)**. O objetivo é demonstrar como capturar mudanças significativas em uma entidade e reagir a elas de forma desacoplada.
@@ -6,20 +7,24 @@ Este projeto implementa a entidade de domínio **Category** com **serialização
 
 ## Estrutura do Projeto
 
+```
+
 project/
 │
 ├─ domain/
-│ ├─ category.py # Entidade Category com serialização e eventos
-│ └─ category_events.py # Eventos de domínio específicos de Category
+│   ├─ category.py           # Entidade Category com serialização e eventos
+│   └─ category_events.py    # Eventos de domínio específicos de Category
 │
 ├─ shared/
-│ ├─ domain_event.py # Classe base DomainEvent
-│ └─ event_dispatcher.py # Despachante de eventos síncrono
+│   ├─ domain_event.py       # Classe base DomainEvent
+│   └─ event_dispatcher.py   # Despachante de eventos síncrono
 │
 ├─ application/
-│ └─ event_handlers.py # Handlers de eventos (log, notificação, etc.)
+│   └─ event_handlers.py     # Handlers de eventos (log, notificação, etc.)
 │
-└─ main.py # Script interativo para testar a aplicação
+└─ main.py                   # Script interativo para testar a aplicação
+
+````
 
 ---
 
@@ -52,33 +57,42 @@ project/
 
 ## Como Rodar
 
-### Preparar o ambiente
+### 1️⃣ Preparar o ambiente
 Crie um ambiente virtual (opcional):
 
 ```bash
 python -m venv venv
+````
 
 Ative:
 
-Windows:
+* Windows:
+
+```bash
 venv\Scripts\activate
+```
 
-Linux/Mac:
+* Linux/Mac:
+
+```bash
 source venv/bin/activate
+```
 
-bash
+> Nenhuma biblioteca externa é necessária; funciona com Python >= 3.10.
 
-Nenhuma biblioteca externa é necessária; funciona com Python >= 3.10.
+---
 
-
-Executar o script
+### 2️⃣ Executar o script
 
 Dentro da pasta raiz:
 
+```bash
 python main.py
+```
 
 O menu exibirá:
 
+```
 MENU DE CATEGORIAS
 1 - Criar categoria
 2 - Listar categorias
@@ -86,24 +100,22 @@ MENU DE CATEGORIAS
 4 - Ativar/Desativar categoria
 5 - Serializar categoria
 6 - Sair
-Criar categoria: cria e dispara CategoryCreated.
+```
 
-Listar categorias: mostra categorias existentes.
+* **Criar categoria**: cria e dispara `CategoryCreated`.
+* **Listar categorias**: mostra categorias existentes.
+* **Atualizar categoria**: altera nome/descrição, dispara `CategoryUpdated`.
+* **Ativar/Desativar**: alterna status, dispara `CategoryActivated` ou `CategoryDeactivated`.
+* **Serializar categoria**: exibe JSON e permite reconstrução.
+* **Sair**: encerra o programa.
 
-Atualizar categoria: altera nome/descrição, dispara CategoryUpdated.
+---
 
-Ativar/Desativar: alterna status, dispara CategoryActivated ou CategoryDeactivated.
+### 3️⃣ Observações
 
-Serializar categoria: exibe JSON e permite reconstrução.
+* Eventos são **imutáveis**.
+* Dispatcher dispara eventos **depois da operação de domínio**.
+* Em sistemas reais, o dispatcher poderia ser **assíncrono**.
+* Serialização permite persistência simples ou troca de dados entre serviços.
 
-Sair: encerra o programa.
-
-Observações:
-
-Eventos são imutáveis.
-
-Dispatcher dispara eventos depois da operação de domínio.
-
-Em sistemas reais, o dispatcher poderia ser assíncrono.
-
-Serialização permite persistência simples ou troca de dados entre serviços.
+---
