@@ -1,5 +1,5 @@
 ```markdown
-# Prova P1 - Eventos de Domínio com Python e DDD
+# Projeto P1 - Eventos de Domínio com Python e DDD
 
 Este projeto implementa a entidade de domínio **Category** com **serialização** e **eventos de domínio**, seguindo conceitos de **Domain-Driven Design (DDD)**. O objetivo é demonstrar como capturar mudanças significativas em uma entidade e reagir a elas de forma desacoplada.
 
@@ -64,15 +64,15 @@ Crie um ambiente virtual (opcional):
 python -m venv venv
 ````
 
-Ative:
+Ative o ambiente:
 
-* Windows:
+* **Windows:**
 
 ```bash
 venv\Scripts\activate
 ```
 
-* Linux/Mac:
+* **Linux/Mac:**
 
 ```bash
 source venv/bin/activate
@@ -84,13 +84,13 @@ source venv/bin/activate
 
 ### 2️⃣ Executar o script
 
-Dentro da pasta raiz:
+Dentro da pasta raiz do projeto, execute:
 
 ```bash
 python main.py
 ```
 
-O menu exibirá:
+Você verá o menu:
 
 ```
 MENU DE CATEGORIAS
@@ -103,7 +103,7 @@ MENU DE CATEGORIAS
 ```
 
 * **Criar categoria**: cria e dispara `CategoryCreated`.
-* **Listar categorias**: mostra categorias existentes.
+* **Listar categorias**: exibe todas as categorias cadastradas.
 * **Atualizar categoria**: altera nome/descrição, dispara `CategoryUpdated`.
 * **Ativar/Desativar**: alterna status, dispara `CategoryActivated` ou `CategoryDeactivated`.
 * **Serializar categoria**: exibe JSON e permite reconstrução.
@@ -113,9 +113,12 @@ MENU DE CATEGORIAS
 
 ### 3️⃣ Observações
 
-* Eventos são **imutáveis**.
-* Dispatcher dispara eventos **depois da operação de domínio**.
-* Em sistemas reais, o dispatcher poderia ser **assíncrono**.
-* Serialização permite persistência simples ou troca de dados entre serviços.
+* Eventos são **imutáveis** (`frozen=True`).
+* O dispatcher dispara eventos **depois da operação de domínio**.
+* Em aplicações reais, o dispatcher poderia ser **assíncrono**.
+* A serialização permite persistência simples ou troca de dados entre serviços.
+
+```
 
 ---
+
