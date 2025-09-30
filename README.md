@@ -1,5 +1,4 @@
-```markdown
-# Projeto P1 - Eventos de Domínio com Python e DDD
+# Prova P1 - Eventos de Domínio com Python e DDD
 
 Este projeto implementa a entidade de domínio **Category** com **serialização** e **eventos de domínio**, seguindo conceitos de **Domain-Driven Design (DDD)**. O objetivo é demonstrar como capturar mudanças significativas em uma entidade e reagir a elas de forma desacoplada.
 
@@ -7,25 +6,20 @@ Este projeto implementa a entidade de domínio **Category** com **serialização
 
 ## Estrutura do Projeto
 
-```
-
-project/
-│
+```bash
 ├─ domain/
-│   ├─ category.py           # Entidade Category com serialização e eventos
-│   └─ category_events.py    # Eventos de domínio específicos de Category
+│   ├─ category.py
+│   └─ category_events.py
 │
 ├─ shared/
-│   ├─ domain_event.py       # Classe base DomainEvent
-│   └─ event_dispatcher.py   # Despachante de eventos síncrono
+│   ├─ domain_event.py 
+│   └─ event_dispatcher.py 
 │
 ├─ application/
-│   └─ event_handlers.py     # Handlers de eventos (log, notificação, etc.)
+│   └─ event_handlers.py 
 │
-└─ main.py                   # Script interativo para testar a aplicação
-
-````
-
+└─ main.py
+```
 ---
 
 ## Funcionalidades
@@ -57,12 +51,13 @@ project/
 
 ## Como Rodar
 
-### 1️⃣ Preparar o ambiente
+### Preparar o ambiente
+
 Crie um ambiente virtual (opcional):
 
 ```bash
 python -m venv venv
-````
+```
 
 Ative o ambiente:
 
@@ -82,7 +77,7 @@ source venv/bin/activate
 
 ---
 
-### 2️⃣ Executar o script
+### Executar o script
 
 Dentro da pasta raiz do projeto, execute:
 
@@ -92,7 +87,7 @@ python main.py
 
 Você verá o menu:
 
-```
+```bash
 MENU DE CATEGORIAS
 1 - Criar categoria
 2 - Listar categorias
@@ -111,14 +106,12 @@ MENU DE CATEGORIAS
 
 ---
 
-### 3️⃣ Observações
+### Observações:
 
 * Eventos são **imutáveis** (`frozen=True`).
 * O dispatcher dispara eventos **depois da operação de domínio**.
 * Em aplicações reais, o dispatcher poderia ser **assíncrono**.
 * A serialização permite persistência simples ou troca de dados entre serviços.
-
-```
 
 ---
 
